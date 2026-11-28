@@ -81,27 +81,22 @@ const programmes = [
         <div class="spmb-notice__heading">
           <div>
             <p class="eyebrow">Penerimaan murid baru</p>
-            <h2 id="spmb-title">SPMB 2027/2028</h2>
+            <h2 id="spmb-title">SPMB 2027/2028 Gelombang 2</h2>
           </div>
           <p>Informasi penting untuk keluarga yang sedang menyiapkan pendidikan SMP atau SMA Tahfizh putra.</p>
         </div>
 
         <div class="spmb-notice__layout">
-          <figure class="spmb-notice__poster">
-            <img src="/images/spmb/spmb-2027-2028.jpeg" alt="Poster Sistem Penerimaan Murid Baru Ma’had Tahfizhul Qur’an Tarbiyah Sunnah tahun ajaran 2027/2028" width="600" height="1600" loading="lazy" />
-            <figcaption>Informasi lengkap SPMB Ma’had Tahfizhul Qur’an Tarbiyah Sunnah.</figcaption>
-          </figure>
-
           <div class="spmb-notice__content">
-            <div class="spmb-notice__signal"><span aria-hidden="true"></span> Pendaftaran sedang dibuka</div>
-            <h3>Mulai dengan informasi yang jelas.</h3>
+            <div class="spmb-notice__signal"><span aria-hidden="true"></span> Pendaftaran Gelombang 2</div>
+            <h3>Jadwal pendaftaran dan seleksi</h3>
             <p class="spmb-notice__lede">Kuota terbatas untuk santri putra jenjang SMP dan SMA, dengan program Tahfizh hingga 30 juz.</p>
 
             <dl class="spmb-notice__facts">
               <div><dt>Jenjang</dt><dd>SMP &amp; SMA putra</dd></div>
               <div><dt>Program</dt><dd>Tahfizh Al-Qur’an 30 juz</dd></div>
-              <div><dt>Pendaftaran</dt><dd>01 Sep — 20 Okt 2026</dd></div>
-              <div><dt>Hasil seleksi</dt><dd>27 Okt 2026</dd></div>
+              <div><dt>Pendaftaran</dt><dd><time datetime="2026-11-08">8 November 2026</time> – <time datetime="2027-01-15">15 Januari 2027</time></dd></div>
+              <div><dt>Pengumuman hasil seleksi</dt><dd><time datetime="2027-01-30">30 Januari 2027</time></dd></div>
             </dl>
 
             <div class="spmb-notice__costs" aria-label="Ringkasan biaya">
@@ -121,6 +116,14 @@ const programmes = [
             </div>
             <p class="spmb-notice__help">Butuh bantuan pendaftaran? <a href="tel:+6281210001476">0812-1000-1476</a></p>
           </div>
+
+          <details class="spmb-notice__poster">
+            <summary>Arsip poster gelombang sebelumnya</summary>
+            <figure>
+              <img src="/images/spmb/spmb-2027-2028.jpeg" alt="Arsip poster SPMB gelombang sebelumnya, bukan jadwal Gelombang 2" width="600" height="1600" loading="lazy" />
+              <figcaption>Untuk jadwal Gelombang 2, gunakan tanggal yang tertera di atas.</figcaption>
+            </figure>
+          </details>
         </div>
       </div>
     </section>
@@ -361,12 +364,22 @@ const programmes = [
     align-items: stretch;
     display: grid;
     gap: clamp(var(--space-xl), 6vw, var(--space-4xl));
-    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+    grid-template-columns: minmax(0, 1.28fr) minmax(0, 0.72fr);
   }
 
   .spmb-notice__poster {
     align-self: start;
     margin: 0;
+  }
+
+  .spmb-notice__poster summary {
+    color: var(--color-accent-deep);
+    cursor: pointer;
+    font-weight: 700;
+  }
+
+  .spmb-notice__poster figure {
+    margin: var(--space-sm) 0 0;
   }
 
   .spmb-notice__poster img {
