@@ -11,11 +11,10 @@ const entry = cmsArticle ? undefined : (await getCollection('artikel')).find((it
 if (!cmsArticle && !entry) Astro.response.status = 404;
 const { Content } = entry ? await render(entry) : { Content: null };
 const article = cmsArticle ? { title: cmsArticle.title, summary: cmsArticle.summary, category: cmsArticle.category, coverImage: cmsArticle.coverImage, date: cmsArticle.date } : entry ? { title: entry.data.title, summary: entry.data.summary, category: entry.data.category, coverImage: entry.data.coverImage, date: entry.data.date } : { title: 'Artikel tidak ditemukan', summary: 'Artikel yang diminta tidak tersedia.', category: '', coverImage: '', date: new Date().toISOString() };
-const publishedDate = new Date(article.date).toLocaleDateString('id-ID', {
-  year: 'numeric',
-  month: 'long',
-  day: 'numeric',
-});
+const date = article.date && new Date(article.date);
+const publication = date && !Number.isNaN(date.getTime())
+  ? { iso: date.toISOString(), label: date.toLocaleDateString('id-ID', { dateStyle: 'long' }) }
+  : undefined;
 ---
 
 <Layout title={`${article.title} - MTQ Tarbiyah Sunnah`} description={article.summary} image={article.coverImage} type="article">
@@ -25,7 +24,7 @@ const publishedDate = new Date(article.date).toLocaleDateString('id-ID', {
         <a class="back-link" href="/artikel"><span aria-hidden="true">←</span> Semua artikel</a>
         <p class="article-meta">
           <span>{article.category || 'Artikel'}</span>
-          <time datetime={String(article.date)}>{publishedDate}</time>
+          {publication && <time datetime={publication.iso}>{publication.label}</time>}
         </p>
         <h1>{article.title}</h1>
         {article.summary && <p class="lede">{article.summary}</p>}
@@ -45,8 +44,12 @@ const publishedDate = new Date(article.date).toLocaleDateString('id-ID', {
 
       <div class="article-layout page-shell">
         <aside class="article-aside">
-          <p class="eyebrow">Diterbitkan</p>
-          <p>{publishedDate}</p>
+          {publication && (
+            <>
+              <p class="eyebrow">Diterbitkan</p>
+              <p>{publication.label}</p>
+            </>
+          )}
           <p>{article.category || 'Artikel'}</p>
         </aside>
         <div class="article-prose">

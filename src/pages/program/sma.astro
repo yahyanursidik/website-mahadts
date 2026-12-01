@@ -4,6 +4,7 @@ export const prerender = false;
 import Layout from '../../layouts/Layout.astro';
 import { getSiteSettings } from '../../lib/site-settings';
 import { lines, pairs } from '../../lib/content-format';
+import { spmb } from '../../lib/spmb';
 
 const settings = await getSiteSettings();
 const content = settings.content.sma;
@@ -113,7 +114,7 @@ const graduateProfile = lines(content.graduateItems);
           <p class="eyebrow">Langkah berikutnya</p>
           <h2>{content.ctaTitle}</h2>
         </div>
-        <a class="button button--light" href={settings.header.spmbUrl}>Lihat alur SPMB</a>
+        <a class="button button--light" href={`${spmb.path}#alur-pendaftaran`}>Lihat alur SPMB</a>
       </div>
     </section>
   </main>

@@ -1,6 +1,21 @@
 # Website Mahad Tarbiyah Sunnah
 
-> Panduan bawaan Astro di bawah tetap berlaku untuk pengembangan lokal.
+## Pengembangan lokal
+
+Gunakan Node.js 26.13.1 LTS dan npm 12.2.3 sesuai versi build Netlify.
+
+```sh
+nvm use
+npm ci
+npm run dev
+```
+
+Informasi Gelombang 2 di beranda dan halaman `/spmb` menggunakan data dari
+`src/lib/spmb.ts`.
+
+`overrides` di `package.json` mengarahkan dependensi turunan Netlify ke versi
+yang terhindar dari advisory `glob`, `minimatch`, dan `tar`.
+`tar` dipatok pada 7.5.21 untuk mempertahankan kompatibilitas dengan API versi 7.
 
 ## Pengaturan dari CMS
 

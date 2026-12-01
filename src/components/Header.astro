@@ -11,7 +11,7 @@ const spmbUrl = settings.header.spmbUrl;
 <header class="site-nav" id="site-nav">
   {settings.header.announcementEnabled && <div class="site-nav__banner" id="site-banner">
     <p>
-      {settings.header.announcementText}
+      <span class="site-nav__banner-text">{settings.header.announcementText}</span>
       <a href={settings.header.announcementLink}>{settings.header.announcementLinkLabel} <span aria-hidden="true">→</span></a>
     </p>
     <button class="site-nav__banner-close" id="banner-close" type="button" aria-label="Tutup pengumuman">
@@ -104,7 +104,10 @@ const spmbUrl = settings.header.spmbUrl;
 
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape') {
-        closeMobileMenu();
+        if (mobileMenu && !mobileMenu.hidden) {
+          closeMobileMenu();
+          menuButton?.focus();
+        }
         document.querySelectorAll<HTMLDetailsElement>('.site-nav__program[open]').forEach((detail) => {
           detail.open = false;
         });

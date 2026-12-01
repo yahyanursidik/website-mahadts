@@ -1,0 +1,45 @@
+---
+import { spmb } from '../lib/spmb';
+
+const dateFormat = new Intl.DateTimeFormat('id-ID', { dateStyle: 'long', timeZone: 'Asia/Jakarta' });
+const formatDate = (date: string) => dateFormat.format(new Date(date));
+---
+
+<dl class="spmb-schedule" aria-label="Jadwal SPMB">
+  <div>
+    <dt>Waktu pendaftaran</dt>
+    <dd><time datetime={spmb.opens}>{formatDate(spmb.opens)}</time> – <time datetime={spmb.closes}>{formatDate(spmb.closes)}</time></dd>
+  </div>
+  <div>
+    <dt>Pengumuman hasil seleksi</dt>
+    <dd><time datetime={spmb.results}>{formatDate(spmb.results)}</time></dd>
+  </div>
+</dl>
+
+<style>
+  .spmb-schedule {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: var(--space-md) var(--space-lg);
+    margin: 0;
+  }
+
+  .spmb-schedule div {
+    border-block-start: var(--rule-hair) solid var(--color-rule);
+    padding-block-start: var(--space-sm);
+  }
+
+  dt {
+    color: var(--color-ink-2);
+    font-size: var(--text-sm);
+  }
+
+  dd {
+    margin: var(--space-2xs) 0 0;
+    font-weight: 700;
+  }
+
+  time {
+    white-space: nowrap;
+  }
+</style>
