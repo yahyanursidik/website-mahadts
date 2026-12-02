@@ -2,62 +2,114 @@
 export const prerender = false;
 
 import Layout from '../layouts/Layout.astro';
+import SpmbSchedule from '../components/SpmbSchedule.astro';
 import { getSiteSettings } from '../lib/site-settings';
 import { pairs } from '../lib/content-format';
+import { spmb } from '../lib/spmb';
 
 const settings = await getSiteSettings();
 const content = settings.content.spmb;
 const steps = pairs(content.steps);
+const title = `${spmb.title} ${spmb.academicYear}`;
+const posterUrl = new URL(spmb.poster.src, Astro.site ?? Astro.url.origin).href;
 ---
 
-<Layout title="SPMB - MTQ Tarbiyah Sunnah">
+<Layout
+  title={`${title} | MTQ Tarbiyah Sunnah`}
+  description={`Jadwal, biaya, syarat, dan formulir ${title} untuk ${spmb.audience} di Ma’had Tahfizhul Qur’an Tarbiyah Sunnah.`}
+  image={posterUrl}
+>
   <main>
-    <section class="page-shell split-hero spmb-hero">
+    <section class="page-shell split-hero spmb-hero" aria-labelledby="spmb-title">
       <div class="split-hero__copy">
-        <p class="eyebrow">{content.eyebrow}</p>
-        <h1>{content.heroTitle}</h1>
-        <p class="lede">
-          {content.heroLede}
-        </p>
+        <div class="spmb-hero__heading">
+          <p class="eyebrow">Sistem Penerimaan Murid Baru</p>
+          <h1 id="spmb-title">{spmb.title}</h1>
+          <p class="spmb-hero__year">Tahun ajaran {spmb.academicYear}</p>
+        </div>
+        <p class="lede">{settings.branding.siteName}</p>
+        <p>{spmb.audience}. <strong class="spmb-quota">Kuota terbatas!</strong></p>
+        <SpmbSchedule />
         <div class="button-row">
-          <a class="button button--primary" href="#alur-pendaftaran">Lihat alur</a>
-          {settings.header.brochureUrl ? (
-            <a
-              class="button button--secondary"
-              href={settings.header.brochureUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Buka brosur
-            </a>
-          ) : (
-            <a
-              class="button button--secondary"
-              href={settings.footer.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Konsultasi admin
-            </a>
-          )}
+          <a class="button button--primary" href={spmb.registrationUrl}>Buka formulir pendaftaran</a>
+          <a class="button button--secondary" href="#syarat-pendaftaran">Lihat syarat dan berkas</a>
         </div>
       </div>
-      <figure class="split-hero__media">
-        <img
-          src={settings.pages.spmbHeroUrl}
-          alt="Santri Ma’had Tarbiyah Sunnah sedang belajar"
-          width="960"
-          height="1120"
-          fetchpriority="high"
-        />
-        <figcaption>
-          <span>Status</span>
-          <strong>{content.statusText}</strong>
-        </figcaption>
-      </figure>
+      <div class="spmb-hero__aside">
+        <figure class="split-hero__media">
+          <img
+            src={settings.pages.spmbHeroUrl}
+            alt="Suasana keseharian santri di Ma’had Tarbiyah Sunnah"
+            width="1920"
+            height="1080"
+            fetchpriority="high"
+          />
+        </figure>
+        <dl class="spmb-leadership">
+          {spmb.leadership.map(({ role, name }) => (
+            <div>
+              <dt>{role}</dt>
+              <dd>{name} <bdi lang="ar" dir="rtl">حفظه الله</bdi></dd>
+            </div>
+          ))}
+        </dl>
+      </div>
     </section>
 
-    <section class="page-section page-section--tint" id="alur-pendaftaran" aria-labelledby="flow-title">
+    <section class="page-section page-section--tight page-section--tint" aria-labelledby="fees-title">
+      <div class="page-shell spmb-fees">
+        <h2 id="fees-title">Biaya pendaftaran dan pendidikan</h2>
+        <dl>
+          {spmb.fees.map(({ label, amount }) => (
+            <div>
+              <dt>{label}</dt>
+              <dd>{amount}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+
+    <section class="page-section" id="syarat-pendaftaran" aria-labelledby="requirements-title documents-title">
+      <div class="page-shell spmb-columns">
+        <div>
+          <h2 id="requirements-title">Syarat pendaftaran</h2>
+          <ul class="spmb-list">
+            {spmb.requirements.map((requirement) => <li>{requirement}</li>)}
+          </ul>
+        </div>
+        <div>
+          <h2 id="documents-title">Berkas pendaftaran</h2>
+          <ul class="spmb-list">
+            {spmb.documents.map((document) => <li>{document}</li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section page-section--tint" aria-labelledby="programs-title">
+      <div class="page-shell">
+        <h2 id="programs-title">Program pendidikan</h2>
+        <div class="spmb-columns spmb-programs">
+          {spmb.programs.map((program) => (
+            <article>
+              <h3>{program.level} Tahfizh</h3>
+              <p class="spmb-programs__target"><strong>{program.memorization} juz</strong> target hafalan Al-Qur’an</p>
+              <ul class="spmb-list">
+                <li>Pembelajaran agama Islam.</li>
+                <li>Pembelajaran bahasa Arab.</li>
+                <li>Pembelajaran ilmu umum dengan ijazah resmi negara.</li>
+                <li>Hafalan matan-matan ilmiyyah, antara lain <em>{program.texts}</em>.</li>
+                <li>{program.training}.</li>
+              </ul>
+              <a class="editorial-link spmb-link" href={program.href}>Lihat program {program.level}</a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section" id="alur-pendaftaran" aria-labelledby="flow-title">
       <div class="page-shell">
         <header class="section-heading section-heading--split">
           <div>
@@ -68,10 +120,10 @@ const steps = pairs(content.steps);
             {content.flowLede}
           </p>
         </header>
-        <ol class="registration-flow">
+        <ol class="registration-flow" role="list">
           {steps.map(([title, text], index) => (
             <li>
-              <span class="registration-flow__number">{String(index + 1).padStart(2, '0')}</span>
+              <span class="registration-flow__number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
               <div>
                 <h3>{title}</h3>
                 <p>{text}</p>
@@ -82,59 +134,217 @@ const steps = pairs(content.steps);
       </div>
     </section>
 
-    <section class="page-section">
+    <section class="page-section page-section--tint" aria-labelledby="contact-title">
       <div class="page-shell inquiry-block">
         <div>
-          <p class="eyebrow">{content.helpEyebrow}</p>
-          <h2>{content.helpTitle}</h2>
+          <h2 id="contact-title">Info pendaftaran</h2>
           <p>{content.helpText}</p>
+          <a class="editorial-link spmb-link" href={spmb.contact.tel}>{spmb.contact.phone}</a>
+          <address>{spmb.contact.address}</address>
         </div>
-        <a
-          class="button button--primary"
-          href={settings.footer.whatsappUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Hubungi admin
-        </a>
+        <div class="spmb-contact__actions">
+          <a class="button button--primary" href={spmb.contact.whatsapp} target="_blank" rel="noopener noreferrer">Hubungi admin via WhatsApp</a>
+          <a class="editorial-link spmb-link" href={spmb.poster.src}>Lihat poster Gelombang 2</a>
+          {settings.header.brochureUrl && (
+            <a class="editorial-link spmb-link" href={settings.header.brochureUrl} target="_blank" rel="noopener noreferrer">Lihat brosur Ma’had</a>
+          )}
+        </div>
       </div>
     </section>
   </main>
 </Layout>
 
 <style>
-  /* hallmark: scope=spmb | critique=P5 H4 E4 S5 R5 V4 */
-  .registration-flow { list-style: none; padding: 0; margin: var(--space-8) 0 0; }
+  .spmb-hero {
+    min-height: 0;
+  }
+
+  .spmb-hero__heading,
+  .spmb-hero__aside {
+    display: grid;
+    gap: var(--space-sm);
+  }
+
+  .spmb-hero h1 {
+    max-width: none;
+    text-wrap: balance;
+  }
+
+  .spmb-hero__aside .split-hero__media {
+    aspect-ratio: 16 / 9;
+  }
+
+  .spmb-hero__year {
+    color: var(--color-accent-deep);
+    font-weight: 700;
+  }
+
+  .spmb-quota {
+    color: var(--color-accent-warm-deep);
+  }
+
+  .spmb-leadership,
+  .spmb-fees dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: var(--space-xs) var(--space-lg);
+    margin: 0;
+  }
+
+  .spmb-leadership div,
+  .spmb-fees dl div {
+    padding-block: var(--space-sm);
+    border-block-start: var(--rule-hair) solid var(--color-rule);
+  }
+
+  .spmb-leadership dt,
+  .spmb-fees dt {
+    color: var(--color-ink-2);
+    font-size: var(--text-sm);
+  }
+
+  .spmb-leadership dd,
+  .spmb-fees dd {
+    margin: var(--space-2xs) 0 0;
+    font-weight: 700;
+  }
+
+  .spmb-fees {
+    display: grid;
+    gap: var(--space-lg);
+  }
+
+  .spmb-fees h2 {
+    font-size: var(--text-lg);
+  }
+
+  .spmb-fees dd {
+    font-size: var(--text-md);
+  }
+
+  #syarat-pendaftaran,
+  #alur-pendaftaran {
+    scroll-margin-block-start: calc(var(--banner-h) + var(--bar-h));
+  }
+
+  .spmb-columns {
+    display: grid;
+    gap: var(--space-xl) var(--space-2xl);
+  }
+
+  .spmb-list {
+    display: grid;
+    gap: var(--space-xs);
+    margin: var(--space-md) 0 0;
+    padding-inline-start: 1.25em;
+    color: var(--color-ink-2);
+    list-style: disc;
+  }
+
+  .spmb-list li::marker {
+    color: var(--color-accent);
+  }
+
+  .spmb-programs {
+    margin-block-start: var(--space-xl);
+  }
+
+  .spmb-programs article {
+    padding-block-start: var(--space-lg);
+    border-block-start: var(--rule-hair) solid var(--color-rule-strong);
+  }
+
+  .spmb-programs h3 {
+    font-size: var(--text-md);
+  }
+
+  .spmb-programs__target {
+    margin-block-start: var(--space-xs);
+    color: var(--color-ink-2);
+  }
+
+  .spmb-programs__target strong {
+    display: block;
+    color: var(--color-accent-deep);
+    font: 700 var(--text-2xl)/1.2 var(--font-display);
+  }
+
+  .spmb-link {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    white-space: normal;
+  }
+
+  .spmb-programs .spmb-link {
+    margin-block-start: var(--space-sm);
+  }
+
+  .registration-flow {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
   .registration-flow li {
     display: grid;
-    grid-template-columns: minmax(3rem, 8rem) minmax(0, 1fr);
-    gap: clamp(1.5rem, 5vw, 5rem);
-    padding-block: clamp(1.5rem, 3vw, 2.5rem);
+    grid-template-columns: minmax(2.5rem, 5vw) minmax(0, 1fr);
+    gap: var(--space-md);
+    padding-block: var(--space-lg);
     border-top: 1px solid var(--color-rule);
   }
   .registration-flow li:last-child { border-bottom: 1px solid var(--color-rule); }
   .registration-flow__number {
     color: var(--color-accent);
-    font: 700 var(--text-sm)/1 var(--font-body);
-    letter-spacing: .12em;
+    font: 700 var(--text-sm)/1.6 var(--font-body);
   }
   .registration-flow h3 { margin: 0 0 var(--space-2); }
   .registration-flow p { max-width: 46rem; margin: 0; color: var(--color-ink-2); }
   .inquiry-block {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: var(--space-8);
-    align-items: end;
+    gap: var(--space-xl);
   }
-  .inquiry-block h2 { max-width: 16ch; }
-  .inquiry-block p:not(.eyebrow) {
-    max-width: 42rem;
-    margin: var(--space-4) 0 0;
+
+  .inquiry-block p,
+  .inquiry-block address {
+    max-width: var(--reading-max);
     color: var(--color-ink-2);
   }
-  @media (max-width: 40rem) {
-    .registration-flow li { grid-template-columns: 2.5rem minmax(0, 1fr); gap: var(--space-4); }
-    .inquiry-block { grid-template-columns: 1fr; align-items: start; }
-    .inquiry-block .button { width: 100%; }
+
+  .inquiry-block p {
+    margin-block-start: var(--space-md);
+  }
+
+  .inquiry-block address {
+    font-style: normal;
+  }
+
+  .spmb-contact__actions {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: var(--space-2xs);
+  }
+
+  @media (min-width: 48rem) {
+    .spmb-columns {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .inquiry-block {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+    }
+  }
+
+  @media (min-width: 60rem) {
+    .spmb-fees {
+      grid-template-columns: minmax(12rem, 1fr) minmax(0, 2.5fr);
+      align-items: center;
+    }
+
+    .spmb-fees dl {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
   }
 </style>

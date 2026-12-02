@@ -1,6 +1,7 @@
 import pengaturanBeranda from '../content/pengaturanBeranda/data.json';
 import pengaturanHalaman from '../content/pengaturanHalaman/data.json';
 import pengaturanUtama from '../content/pengaturanUtama/data.json';
+import { spmb } from './spmb';
 
 export type SiteLink = { label: string; href: string };
 export type PageContent = {
@@ -24,12 +25,37 @@ export type PublicSiteSettings = {
 
 export const fallbackSiteSettings: PublicSiteSettings = {
   branding: { siteName: 'Ma’had Tahfizhul Qur’an Tarbiyah Sunnah', siteShortName: 'MTQ Tarbiyah Sunnah', faviconUrl: pengaturanUtama.favicon || '/favicon.svg', logoUrl: pengaturanUtama.favicon || '/favicon.svg' },
-  header: { announcementEnabled: true, announcementText: 'Penerimaan murid baru sedang dibuka.', announcementLinkLabel: 'Lihat informasi SPMB', announcementLink: pengaturanUtama.linkSpmb, spmbUrl: pengaturanUtama.linkSpmb, brochureUrl: pengaturanUtama.linkBrosur },
+  header: {
+    announcementEnabled: true,
+    announcementText: spmb.title,
+    announcementLinkLabel: 'Lihat detail',
+    announcementLink: spmb.path,
+    spmbUrl: spmb.registrationUrl,
+    brochureUrl: pengaturanUtama.linkBrosur,
+  },
   hero: { headline: 'Mendidik generasi Qur’ani yang teguh dan mandiri.', lede: 'Pendidikan SMP dan SMA khusus putra yang memadukan tahfizh Al-Qur’an, ilmu diniyah, bahasa Arab, akademik formal, dan pembinaan adab dalam lingkungan asrama.', posterUrl: pengaturanBeranda.slideshow?.[0] || pengaturanHalaman.heroSmp, videoUrl: '/videos/classroom-school.mp4', primaryLabel: 'Daftar SPMB', secondaryLabel: 'Lihat brosur', contactLabel: 'Hubungi admin', contactUrl: 'https://wa.me/6281210001476' },
   pages: { profileHeroUrl: pengaturanHalaman.heroProfil, smpHeroUrl: pengaturanHalaman.heroSmp, smaHeroUrl: pengaturanHalaman.heroSma, spmbHeroUrl: pengaturanHalaman.heroSpmb, historyImageUrl: pengaturanHalaman.gambarSejarahProfil },
   footer: { description: 'Mendidik generasi Qur’ani yang berakidah lurus, beradab mulia, dan mandiri.', address: 'Desa Selacau, Kampung Lembur Tengah RT.01/RW.05, Batujajar, Bandung Barat', phone: '+62 812-1000-1476', email: 'mahad@tarbiyahsunnah.com', whatsappUrl: 'https://wa.me/6281210001476', copyrightOwner: 'Ma’had Tahfizhul Qur’an Tarbiyah Sunnah' },
   seo: { defaultTitle: 'MTQ Tarbiyah Sunnah', defaultDescription: 'Ma’had Tahfizhul Qur’an Tarbiyah Sunnah — pendidikan SMP dan SMA Tahfizh di Bandung Barat.', ogImageUrl: pengaturanBeranda.slideshow?.[0] || pengaturanHalaman.heroSmp, googleMapsUrl: pengaturanUtama.googleMapsUrl },
-  navigation: { main: [{ label: 'Beranda', href: '/' }, { label: 'Profil', href: '/profil-mahad' }, { label: 'Program SMP', href: '/program/smp' }, { label: 'Program SMA', href: '/program/sma' }, { label: 'Artikel', href: '/artikel' }, { label: 'Kontak', href: '/hubungi-kami' }], footer: [{ label: 'Profil', href: '/profil-mahad' }, { label: 'SMP', href: '/program/smp' }, { label: 'SMA', href: '/program/sma' }, { label: 'Artikel', href: '/artikel' }, { label: 'Kontak', href: '/hubungi-kami' }] },
+  navigation: {
+    main: [
+      { label: 'Beranda', href: '/' },
+      { label: 'Profil', href: '/profil-mahad' },
+      { label: 'Program SMP', href: '/program/smp' },
+      { label: 'Program SMA', href: '/program/sma' },
+      { label: 'SPMB', href: spmb.path },
+      { label: 'Artikel', href: '/artikel' },
+      { label: 'Kontak', href: '/hubungi-kami' },
+    ],
+    footer: [
+      { label: 'Profil', href: '/profil-mahad' },
+      { label: 'SMP', href: '/program/smp' },
+      { label: 'SMA', href: '/program/sma' },
+      { label: 'SPMB', href: spmb.path },
+      { label: 'Artikel', href: '/artikel' },
+      { label: 'Kontak', href: '/hubungi-kami' },
+    ],
+  },
   content: {
     profile: { heroTitle: 'Berakar pada Sunnah, tumbuh melalui ilmu.', heroLede: 'MTQ Tarbiyah Sunnah memadukan tradisi keilmuan Islam, tahfizh Al-Qur’an, pendidikan formal, dan pembinaan kehidupan berasrama.', historyTitle: 'Dari kaderisasi da’i menuju pendidikan berjenjang.', historyBody: 'Di bawah naungan Yayasan Tarbiyah Sunnah Bandung, Ma’had hadir untuk menghidupkan pendidikan Al-Qur’an melalui tahfizh, tajwid, talaqqi, dan pembinaan adab terhadap kalamullah.\n\nMa’had ini berkembang dari Tadribut Du’at, program kaderisasi yang menyiapkan para da’i dengan hafalan Al-Qur’an, dasar ilmu syar’i, bahasa Arab, adab, dan kesiapan berdakwah.\n\nSemangat tersebut kini diteruskan dalam pendidikan SMP dan SMA khusus putra, lengkap dengan pendidikan umum dan kehidupan asrama.', visionTitle: 'Visi yang menjaga arah.', visionText: '“Menjadi lembaga pendidikan Islam yang unggul dalam mencetak penghafal Al-Qur’an yang berakidah Ahlussunnah wal Jamaah, berakhlak mulia, mampu berbahasa Arab, berilmu, dan mandiri.”', smpMissions: 'Menanamkan akidah Ahlussunnah wal Jamaah serta membimbing adab dan akhlak Islami.\nMembimbing santri menghafal Al-Qur’an dengan target 20 juz.\nMemperkenalkan keterampilan bahasa Arab dan dasar-dasar ilmu syar’i.\nMemberikan pengetahuan umum serta membina disiplin dan tanggung jawab di asrama.', smaMissions: 'Menguatkan akidah, adab, akhlak Islami, dan pemahaman ilmu syar’i.\nMembimbing santri menghafal Al-Qur’an dengan target tambahan 10 juz.\nMeningkatkan kemampuan bahasa Arab serta kesiapan menjadi imam dan khatib.\nMembina kedewasaan, kemandirian, dan kesiapan studi ke jenjang berikutnya.', leadership: 'Ustadz Abu Haidar As-Sundawy | Pembina\nUstadz Mochammad Hilman Al Fiqhy, M.A. | Ketua Bidang Pendidikan\nUstadz Haidar Askarulqohar, Lc. | Mudir' },
     smp: { heroTitle: 'SMP Tahfizh untuk pondasi yang kokoh.', heroLede: 'Tahfizh Al-Qur’an intensif, dirosah islamiyah, bahasa Arab, dan pendidikan akademik formal dalam pembinaan asrama.', curriculumTitle: 'Kurikulum yang saling menguatkan.', curriculumLede: 'Ilmu syar’i dan akademik dipelajari sebagai satu bekal pendidikan santri.', curriculum: 'Tahfizh Al-Qur’an | Target hafalan mutqin minimal 20 juz melalui ziyadah dan muraja’ah yang terstruktur.\nDirosah Islamiyah | Aqidah, fiqih, sirah, dan adab berlandaskan pemahaman manhaj salafus shalih.\nBahasa Arab | Nahwu, shorof, dan muhadatsah sebagai dasar memahami literatur Islam.\nPendidikan Akademik | Kurikulum nasional untuk membekali santri melanjutkan pendidikan ke jenjang berikutnya.', graduateTitle: 'Profil lulusan SMP', graduateText: 'Lulusan disiapkan agar kuat dalam hafalan, lurus dalam akidah, memahami bahasa Arab dasar, dan siap melanjutkan pendidikan.', outcomes: 'Hafal 20 juz | Bacaan tartil dan mutqin sesuai kaidah tajwid.\nBerakidah lurus | Pemahaman agama sesuai manhaj salaful ummah.\nBahasa Arab dasar | Mampu memahami kaidah dan literatur syar’i dasar.\nIjazah formal SMP | Ijazah kelulusan yang diakui negara.', ctaTitle: 'Mulai dari informasi yang jelas.', ctaText: 'Pelajari alur pendaftaran, berkas, dan tahapan seleksi santri baru.' },

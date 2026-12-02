@@ -4,6 +4,7 @@ export const prerender = false;
 import Layout from '../../layouts/Layout.astro';
 import { getSiteSettings } from '../../lib/site-settings';
 import { pairs } from '../../lib/content-format';
+import { spmb } from '../../lib/spmb';
 
 const settings = await getSiteSettings();
 const content = settings.content.smp;
@@ -91,7 +92,7 @@ const outcomes = pairs(content.outcomes);
           <h2>{content.ctaTitle}</h2>
           <p>{content.ctaText}</p>
         </div>
-        <a class="button button--secondary" href={settings.header.spmbUrl}>Buka panduan SPMB</a>
+        <a class="button button--secondary" href={spmb.path}>Buka panduan SPMB</a>
       </div>
     </section>
   </main>
